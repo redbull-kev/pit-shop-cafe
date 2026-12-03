@@ -1231,3 +1231,238 @@ section h2 {
         grid-template-columns: 1fr;
     }
 }
+
+/* ==========================================
+   🎄 DECORACIÓN NAVIDEÑA - PIT SHOP CAFÉ 🎄
+   ========================================== */
+
+body {
+    background:
+        radial-gradient(circle at 10% 20%, rgba(255,255,255,0.8) 0 3px, transparent 4px),
+        radial-gradient(circle at 80% 30%, rgba(255,255,255,0.7) 0 2px, transparent 3px),
+        radial-gradient(circle at 50% 80%, rgba(255,255,255,0.7) 0 3px, transparent 4px),
+        #f4f1ea;
+}
+
+/* Banner navideño */
+.banner-navidad {
+    position: relative;
+    width: calc(100% - 40px);
+    max-width: 1400px;
+    min-height: 190px;
+    margin: 25px auto;
+    border-radius: 24px;
+    overflow: hidden;
+
+    background:
+        linear-gradient(135deg, #1f3a2d 0%, #294f3b 55%, #173025 100%);
+
+    box-shadow: 0 10px 30px rgba(31, 58, 45, 0.20);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 25px 45px;
+    box-sizing: border-box;
+}
+
+/* Luces */
+.luces-navidad {
+    position: absolute;
+    top: 8px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-size: 20px;
+    letter-spacing: 12px;
+    opacity: 0.95;
+}
+
+/* Nieve */
+.nieve {
+    position: absolute;
+    top: 35px;
+    left: 25px;
+    color: white;
+    font-size: 25px;
+    letter-spacing: 12px;
+    opacity: 0.8;
+}
+
+/* Texto */
+.mensaje-navidad {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    z-index: 2;
+    color: white;
+}
+
+.mensaje-navidad > span {
+    font-size: 55px;
+}
+
+.mensaje-navidad h2 {
+    margin: 0 0 8px 0;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.mensaje-navidad p {
+    margin: 0;
+    font-size: 15px;
+    max-width: 600px;
+    line-height: 1.5;
+    color: #f4eee3;
+}
+
+/* Snoopy */
+.snoopy-navidad {
+    position: absolute;
+    right: 25px;
+    bottom: 0;
+
+    width: 190px;
+    height: 150px;
+
+    object-fit: cover;
+    object-position: center;
+
+    border-radius: 18px 18px 0 0;
+
+    filter: drop-shadow(0 8px 8px rgba(0,0,0,0.25));
+
+    z-index: 3;
+}
+
+/* Decoración navideña debajo del banner */
+.banner-navidad::after {
+    content: "☃️  ✨  🎁  ✨  ☃️";
+    position: absolute;
+    bottom: 10px;
+    left: 35px;
+
+    color: white;
+    font-size: 18px;
+    letter-spacing: 8px;
+    opacity: 0.8;
+}
+
+/* ==========================================
+   🎄 DETALLES NAVIDEÑOS EN LAS SECCIONES
+   ========================================== */
+
+section h2 {
+    position: relative;
+}
+
+/* Decoración de títulos */
+section h2::after {
+    content: " ✨";
+    font-size: 16px;
+}
+
+/* ==========================================
+   ☕ TARJETAS DE PRODUCTOS
+   ========================================== */
+
+.product-card {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(31, 58, 45, 0.18);
+}
+
+/* ==========================================
+   🎁 BOTONES
+   ========================================== */
+
+button {
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+}
+
+/* ==========================================
+   ❄️ COPOS DE NIEVE DECORATIVOS
+   ========================================== */
+
+.banner-navidad {
+    background-image:
+        radial-gradient(circle at 15% 35%, rgba(255,255,255,0.7) 0 2px, transparent 3px),
+        radial-gradient(circle at 35% 70%, rgba(255,255,255,0.6) 0 2px, transparent 3px),
+        radial-gradient(circle at 65% 30%, rgba(255,255,255,0.7) 0 2px, transparent 3px),
+        radial-gradient(circle at 85% 60%, rgba(255,255,255,0.6) 0 2px, transparent 3px),
+        linear-gradient(135deg, #1f3a2d 0%, #294f3b 55%, #173025 100%);
+}
+
+/* ==========================================
+   📱 RESPONSIVE
+   ========================================== */
+
+@media (max-width: 768px) {
+
+    .banner-navidad {
+        width: calc(100% - 20px);
+        min-height: 230px;
+        padding: 25px;
+    }
+
+    .mensaje-navidad {
+        max-width: 65%;
+    }
+
+    .mensaje-navidad h2 {
+        font-size: 22px;
+    }
+
+    .mensaje-navidad p {
+        font-size: 13px;
+    }
+
+    .mensaje-navidad > span {
+        font-size: 35px;
+    }
+
+    .snoopy-navidad {
+        width: 130px;
+        height: 115px;
+        right: 10px;
+    }
+
+    .luces-navidad {
+        font-size: 14px;
+        letter-spacing: 5px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .banner-navidad {
+        min-height: 270px;
+        align-items: flex-start;
+    }
+
+    .mensaje-navidad {
+        max-width: 100%;
+    }
+
+    .snoopy-navidad {
+        width: 120px;
+        height: 100px;
+        right: 10px;
+    }
+
+    .mensaje-navidad h2 {
+        font-size: 19px;
+    }
+
+    .mensaje-navidad p {
+        max-width: 240px;
+    }
+}
