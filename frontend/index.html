@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pit Shop Café</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<div id="loginContainer" class="login-container">
+
+    <div class="login-card">
+
+        <div class="login-logo">☕</div>
+
+        <h1>Pit Shop Café</h1>
+
+        <p>Acceso para administradores</p>
+
+        <input
+            type="email"
+            id="loginCorreo"
+            placeholder="Correo electrónico"
+        >
+
+        <input
+            type="password"
+            id="loginPassword"
+            placeholder="Contraseña"
+        >
+
+        <button onclick="iniciarSesion()">
+            Iniciar sesión
+        </button>
+
+        <p id="mensajeLogin"></p>
+
+    </div>
+
+</div>
+
+
+<div id="app" style="display: none;">
+
+    <header>
+        <h1>☕ Pit Shop Café</h1>
+
+        <nav>
+            <button onclick="mostrarSeccion('inicio')">Inicio</button>
+            <button onclick="mostrarSeccion('productos')">Productos</button>
+            <button onclick="mostrarSeccion('usuarios')">Usuarios</button>
+            <button onclick="mostrarSeccion('pedidos')">Pedidos</button>
+            <button onclick="cerrarSesion()">Cerrar sesión</button>
+        </nav>
+    </header>
+
+    <main>
+
+        <section id="inicio">
+
+    <h2>Bienvenido a Pit Shop Café ☕</h2>
+
+    <p class="bienvenida">
+        La app ideal para administrar tu cafeteria.
+    </p>
+
+    <div class="dashboard">
+
+        <div class="estadistica">
+            <span>☕</span>
+            <h3>Productos</h3>
+            <p id="totalProductos">0</p>
+        </div>
+
+        <div class="estadistica">
+            <span>👥</span>
+            <h3>Usuarios</h3>
+            <p id="totalUsuarios">0</p>
+        </div>
+
+        <div class="estadistica">
+            <span>🛒</span>
+            <h3>Pedidos</h3>
+            <p id="totalPedidos">0</p>
+        </div>
+
+        <div class="estadistica">
+            <span>💰</span>
+            <h3>Ventas</h3>
+            <p id="totalVentas">$0</p>
+        </div>
+
+        <div class="estadistica">
+    <span>🟡</span>
+    <h3>Pendientes</h3>
+    <p id="pedidosPendientes">0</p>
+</div>
+
+<div class="estadistica">
+    <span>🔵</span>
+    <h3>Preparando</h3>
+    <p id="pedidosPreparando">0</p>
+</div>
+
+<div class="estadistica">
+    <span>🟢</span>
+    <h3>Entregados</h3>
+    <p id="pedidosEntregados">0</p>
+</div>
+
+    </div>
+
+</section>
+
+        <!-- PRODUCTOS -->
+        <section id="productos">
+
+            <h2>Productos</h2>
+
+            <!-- Formulario para agregar producto -->
+            <div class="formulario">
+                <h3>Agregar producto</h3>
+
+                <input type="text" id="nombreProducto" placeholder="Nombre del producto">
+
+                <select id="categoriaProducto">
+                <option value="">Selecciona una categoría</option>
+                <option value="Bebidas frías">Bebidas frías</option>
+                <option value="Bebidas calientes">Bebidas calientes</option>
+                <option value="Postres">Postres</option>
+                <option value="Salados">Salados</option>
+           </select>
+
+                <input type="number" id="precioProducto" placeholder="Precio">
+
+                <input type="number" id="stockProducto" placeholder="Stock">
+
+                <button onclick="agregarProducto()">
+                    Agregar producto
+                </button>
+            </div>
+
+            <div id="listaProductos">
+                Cargando productos...
+            </div>
+
+        </section>
+
+
+<section id="usuarios" class="oculto">
+
+    <h2>Usuarios</h2>
+
+    <div class="formulario">
+        <h3>Agregar usuario</h3>
+
+        <input type="text" id="nombreUsuario" placeholder="Nombre">
+
+        <input type="tel" id="celularUsuario" placeholder="Número de celular">
+
+        <select id="rolUsuario">
+            <option value="cliente">Cliente</option>
+            <option value="admin">Administrador</option>
+        </select>
+
+        <button onclick="agregarUsuario()">
+            Agregar usuario
+        </button>
+    </div>
+
+    <div id="listaUsuarios">
+        Cargando usuarios...
+    </div>
+
+</section>
+
+
+        <!-- PEDIDOS -->
+<section id="pedidos" class="oculto">
+
+    <h2>Pedidos</h2>
+
+    <div class="formulario">
+
+        <h3>Crear pedido</h3>
+
+        <select id="usuarioIdPedido">
+            <option value="">Selecciona un usuario</option>
+        </select>
+
+        <select id="productoIdPedido">
+            <option value="">Selecciona un producto</option>
+        </select>
+
+        <input
+            type="number"
+            id="cantidadPedido"
+            placeholder="Cantidad"
+            min="1"
+            value="1"
+        >
+
+        <button onclick="agregarPedido()">
+            Crear pedido
+        </button>
+
+    </div>
+
+    <div id="listaPedidos">
+        Cargando pedidos...
+    </div>
+
+</section>
+
+    </main>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
