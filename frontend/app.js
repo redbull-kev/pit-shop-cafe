@@ -1,4 +1,4 @@
-const API = 'http://localhost:3000/api';
+const API = 'https://pit-shop-cafe.onrender.com/api';
 
 async function fetchConToken(url, opciones = {}) {
 

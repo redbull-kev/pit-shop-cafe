@@ -1,9 +1,10 @@
-const verificarToken = require('../middleware/auth');
 const express = require('express');
 const router = express.Router();
-router.use(verificarToken);
 
 const Producto = require('../models/Producto');
+const verificarToken = require('../middleware/auth');
+
+router.use(verificarToken);
 
 // GET - Obtener todos los productos
 router.get('/', async (req, res) => {
